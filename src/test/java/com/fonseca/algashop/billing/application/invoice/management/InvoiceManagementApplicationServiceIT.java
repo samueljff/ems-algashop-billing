@@ -1,6 +1,7 @@
 package com.fonseca.algashop.billing.application.invoice.management;
 
 import com.fonseca.algashop.billing.application.invoice.AbstractApplicationIT;
+import com.fonseca.algashop.billing.application.security.SecurityChecks;
 import com.fonseca.algashop.billing.domain.model.InvoiceTestDataBuilder;
 import com.fonseca.algashop.billing.domain.model.creditcard.CreditCard;
 import com.fonseca.algashop.billing.domain.model.creditcard.CreditCardRepository;
@@ -12,17 +13,24 @@ import com.fonseca.algashop.billing.domain.model.invoice.payment.PaymentRequest;
 import com.fonseca.algashop.billing.domain.model.invoice.payment.PaymentStatus;
 import com.fonseca.algashop.billing.domain.model.listener.InvoiceEventListener;
 import org.assertj.core.api.Assertions;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
+import java.util.List;
 import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 
 class InvoiceManagementApplicationServiceIT extends AbstractApplicationIT {
+
     @Autowired
     private InvoiceManagementApplicationService applicationService;
 
@@ -40,6 +48,15 @@ class InvoiceManagementApplicationServiceIT extends AbstractApplicationIT {
 
     @MockitoSpyBean
     private InvoiceEventListener eventListener;
+
+    @MockitoBean
+    private SecurityChecks  securityChecks;
+
+    @BeforeEach
+    void setUpSecurityChecks() {
+        Mockito.when(securityChecks.isAuthenticated()).thenReturn(true);
+        Mockito.when(securityChecks.getAuthenticatedUserId()).thenReturn(UUID.randomUUID());
+    }
 
     @Test
     public void shouldGenerateInvoiceWithCreditCardAsPayment() {
