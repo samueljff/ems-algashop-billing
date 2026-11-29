@@ -33,6 +33,8 @@ public abstract class AbstractPresentationIT {
 
     protected static final String SCOPE_INVOICES_READ = "SCOPE_invoices:read";
     protected static final String SCOPE_INVOICES_WRITE = "SCOPE_invoices:write";
+    protected static final String SCOPE_CREDIT_CARDS_WRITE = "SCOPE_credit-cards:write";
+    protected static final String SCOPE_CREDIT_CARDS_READ = "SCOPE_credit-cards:read";
 
     @MockitoBean
     private JwtDecoder jwtDecoder;

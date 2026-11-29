@@ -15,7 +15,7 @@ public class CreditCardManagementService {
     private final CreditCardProviderService creditCardProviderService;
 
     @Transactional
-    public UUID register(TokenizedCreditCardInput input){
+    public UUID register(TokenizedCreditCardInput input) {
         LimitedCreditCard limitedCreditCard = creditCardProviderService.register(input.getCustomerId(), input.getTokenizedCard());
 
         CreditCard creditCard = CreditCard.brandNew(
@@ -33,7 +33,7 @@ public class CreditCardManagementService {
     }
 
     @Transactional
-    public void delete(UUID customerId, UUID creditCardId){
+    public void delete(UUID customerId, UUID creditCardId) {
         CreditCard creditCard = creditCardRepository.findByCustomerIdAndId(customerId, creditCardId)
             .orElseThrow(() -> new CreditCardNotFoundException(customerId.toString()));
 
