@@ -177,7 +177,7 @@ class InvoiceControllerIT extends AbstractPresentationIT {
                     ROLE_MANAGER,
                     SCOPE_INVOICES_READ
                 )))
-            .andExpect(status().isUnprocessableEntity());
+            .andExpect(status().isNotFound());
     }
 
     @Test

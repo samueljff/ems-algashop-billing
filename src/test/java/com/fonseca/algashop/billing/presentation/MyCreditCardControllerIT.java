@@ -172,7 +172,7 @@ class MyCreditCardControllerIT extends AbstractPresentationIT {
                     ROLE_CUSTOMER,
                     SCOPE_CREDIT_CARDS_READ
                 )))
-            .andExpect(status().isUnprocessableEntity());
+            .andExpect(status().isNotFound());
     }
 
     @Test
@@ -220,7 +220,7 @@ class MyCreditCardControllerIT extends AbstractPresentationIT {
                     ROLE_CUSTOMER,
                     SCOPE_CREDIT_CARDS_WRITE
                 )))
-            .andExpect(status().isUnprocessableEntity());
+            .andExpect(status().isNotFound());
     }
 
     @Test
