@@ -1,5 +1,6 @@
 package com.fonseca.algashop.billing.application.invoice.query;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fonseca.algashop.billing.domain.model.invoice.PaymentMethod;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -14,5 +15,6 @@ public class PaymentSettingsOutput {
     private UUID id;
     private UUID creditCardId;
     private String gatewayCode;
+    @JsonProperty("method")
     private PaymentMethod paymentMethod;
 }
