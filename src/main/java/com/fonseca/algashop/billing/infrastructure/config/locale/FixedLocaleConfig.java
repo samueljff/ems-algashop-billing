@@ -1,4 +1,4 @@
-package com.fonseca.algashop.billing.infrastructure.locale;
+package com.fonseca.algashop.billing.infrastructure.config.locale;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
