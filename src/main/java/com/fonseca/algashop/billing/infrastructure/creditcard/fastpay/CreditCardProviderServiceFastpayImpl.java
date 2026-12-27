@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpClientErrorException;
 
 import java.util.Optional;
 import java.util.UUID;
@@ -39,9 +40,13 @@ public class CreditCardProviderServiceFastpayImpl implements CreditCardProviderS
 
     @Override
     public void delete(String gatewayCode) {
-        log.info("Deletando cartão — gatewayCode: {}", gatewayCode);
-        fastPayCreditCardAPIClient.delete(gatewayCode);
-        log.info("Cartão deletado com sucesso — gatewayCode: {}", gatewayCode);
+        try {
+            log.info("Deletando cartão — gatewayCode: {}", gatewayCode);
+            fastPayCreditCardAPIClient.delete(gatewayCode);
+            log.info("Cartão deletado com sucesso — gatewayCode: {}", gatewayCode);
+        } catch (HttpClientErrorException.NotFound e) {
+            log.error("Credit card not found when tried to delete", e);
+        }
     }
 
     private LimitedCreditCard toLimitedCreditCard(FastpayCreditCardResponse response) {
